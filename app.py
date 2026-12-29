@@ -1,21 +1,18 @@
-import streamlit as st # import
+import streamlit as st 
 
-def main():#main function
-    st.header("The SnapClass Header")
-    name = st.text_input("Enter your Name:") #for entering details
 
-    if st.button("Submit",type="primary",key="btn1"):#for creating multiple button add key , it will get confused
-        print("hi",name)
+from src.screens.homescreen import home_screen
+from src.screens.student_screen import student_screen
+from src.screens.teacher_screen import teacher_screen
+def main():
+    if 'login_type' not in st.session_state:    
+        st.session_state['login_type']=None
 
-    st.markdown("""
-        <div>
-        <img src="https://img.magnific.com/free-vector/bird-colorful-logo-gradient-vector_343694-1365.jpg">
-        <p>My logo</p>
-        </div>
-        <style>
-        button{
-            background:orange !important;
-        }
-        </style>
-""",unsafe_allow_html=True)  #used for content , can be used as html if we add "unsafe_allow_html"
+    match st.session_state['login_type']:
+        case 'teacher':
+            teacher_screen()
+        case 'student':
+            student_screen()
+        case None:
+            home_screen()
 main()
