@@ -1,7 +1,12 @@
 import streamlit as st
 from src.components.header import header_home
+from src.UI.base_layout import style_base_layout,style_background_dashboard,style_background_home
 def home_screen():
     header_home()
+
+    style_base_layout()
+    style_background_dashboard()
+    style_background_home()
 
     col1,col2 = st.columns(2)
 
